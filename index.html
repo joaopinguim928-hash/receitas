@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Receitas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Gerenciador de Receitas</h1>
+        <button class="btn btn-primary mb-3" onclick="showModal('adicionar')">Adicionar Receita</button>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="receitas-table-body">
+                <!-- Receitas serão inseridas aqui -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Adicionar Receita -->
+    <div id="modal-adicionar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adicionar')">&times;</span>
+            <h2>Adicionar Receita</h2>
+            <form id="adicionar-form">
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" class="form-control" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="ingredientes">Ingredientes</label>
+                    <textarea class="form-control" id="ingredientes" name="ingredientes" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="instrucoes">Instruções</label>
+                    <textarea class="form-control" id="instrucoes" name="instrucoes" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ver Receita -->
+    <div id="modal-ver" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ver')">&times;</span>
+            <h2 id="ver-nome"></h2>
+            <h3>Ingredientes</h3>
+            <p id="ver-ingredientes"></p>
+            <h3>Instruções</h3>
+            <p id="ver-instrucoes"></p>
+            <button class="btn btn-secondary" onclick="closeModal('ver')">Voltar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
