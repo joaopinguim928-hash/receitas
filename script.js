@@ -37,7 +37,7 @@ function loadReceitas() {
             <td>${receita.id}</td>
             <td>${receita.nome}</td>
             <td>
-                <button class="btn btn-info" onclick="verReceita(${receita.id})">Ver</button>
+                <button class="btn btn-info mr-2" onclick="verReceita(${receita.id})">Ver</button>
                 <button class="btn btn-danger" onclick="deletarReceita(${receita.id})">Deletar</button>
             </td>
         `;
